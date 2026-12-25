@@ -1,5 +1,6 @@
 export default function robots() {
-  const baseUrl = 'https://aws-sbg-huic.example.com'; // Replace with real domain
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://aws-sbg-huic.netlify.app';
 
   return {
     rules: [
