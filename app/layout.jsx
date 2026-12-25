@@ -1,8 +1,6 @@
 import { Inter, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import WhatsAppButton from '@/components/WhatsAppButton';
+import LayoutShell from '@/components/LayoutShell';
 import { ORG } from '@/lib/data';
 
 const inter = Inter({
@@ -48,10 +46,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable}`}>
       <body className="bg-white font-ember text-ink antialiased">
-        <Header />
-        <main id="main-content">{children}</main>
-        <Footer />
-        <WhatsAppButton />
+        <LayoutShell>{children}</LayoutShell>
       </body>
     </html>
   );

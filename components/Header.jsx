@@ -4,7 +4,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
-import { ORG } from '@/lib/data';
 
 const NAV_LINKS = [
   { href: '/events', label: 'Events' },
@@ -21,8 +20,22 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border-soft bg-white">
       <div className="mx-auto flex max-w-content items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2 font-mono text-lg font-bold tracking-tight sm:text-xl">
-          {ORG.shortName}
+        <Link href="/" className="flex items-center gap-3">
+          <img
+            src="/icon.jpeg"
+            alt="AWS Student Builder Group logo"
+            width={40}
+            height={40}
+            className="h-10 w-10 shrink-0 rounded object-cover"
+          />
+          <span className="flex flex-col leading-tight">
+            <span className="font-mono text-sm font-bold tracking-tight sm:text-base">
+              STUDENT BUILDER GROUP
+            </span>
+            <span className="text-xs font-medium text-neutral-600 sm:text-sm">
+              HAMDARD UNIVERSITY
+            </span>
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex" aria-label="Main navigation">
