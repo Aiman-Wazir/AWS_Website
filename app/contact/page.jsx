@@ -22,10 +22,17 @@ export default function ContactPage() {
             </p>
           </div>
 
-          {/* Hero art — 2 tiles, visible on all screens */}
+          {/* Hero art — 2 tiles */}
           <div className="grid grid-cols-2" aria-hidden="true">
             {HERO_TILES.map((src, i) => (
-              <img key={i} src={src} alt="" width={96} height={96} className="h-auto w-full" />
+              <img
+                key={i}
+                src={src}
+                alt=""
+                width={96}
+                height={96}
+                className="h-auto w-full"
+              />
             ))}
           </div>
         </div>
@@ -34,6 +41,7 @@ export default function ContactPage() {
       {/* 3-column directory */}
       <div className="mx-auto max-w-content px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+          {/* Email */}
           <section className="border-t border-border-card py-6">
             <h2 className="font-mono text-[clamp(1.4rem,2.5vw,2.1rem)] font-bold leading-[1.2] tracking-[-0.025em]">
               Email the team
@@ -53,6 +61,7 @@ export default function ContactPage() {
             )}
           </section>
 
+          {/* Phone */}
           <section className="border-t border-border-card py-6">
             <h2 className="font-mono text-[clamp(1.4rem,2.5vw,2.1rem)] font-bold leading-[1.2] tracking-[-0.025em]">
               Call an organizer
@@ -68,6 +77,7 @@ export default function ContactPage() {
             </a>
           </section>
 
+          {/* WhatsApp */}
           <section className="border-t border-border-card py-6">
             <h2 className="font-mono text-[clamp(1.4rem,2.5vw,2.1rem)] font-bold leading-[1.2] tracking-[-0.025em]">
               Meet other students
