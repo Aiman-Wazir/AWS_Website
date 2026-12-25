@@ -39,10 +39,6 @@ export const metadata = {
     title: `${ORG.shortName} — ${ORG.tagline}`,
     description: ORG.description,
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
 };
 
 export default function RootLayout({ children }) {

@@ -1,7 +1,10 @@
 import { ORG } from '@/lib/data';
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://aws-sbg-huic.netlify.app';
+
 export const metadata = {
-  metadataBase: new URL('https://aws-sbg-huic.example.com'),
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${ORG.shortName} | ${ORG.fullName}`,
     template: `%s | ${ORG.shortName}`,
@@ -20,9 +23,5 @@ export const metadata = {
     siteName: ORG.fullName,
     title: `${ORG.shortName} — ${ORG.tagline}`,
     description: ORG.description,
-  },
-  robots: {
-    index: true,
-    follow: true,
   },
 };
