@@ -23,23 +23,33 @@ export default function HomePage() {
     <>
       <Hero />
 
-      <section className="border-b border-black py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-black sm:text-3xl">Upcoming events</h2>
-          <p className="mt-2 text-sm text-neutral-600">
+      <section className="border-b border-border-soft py-12 md:py-16">
+        <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-mono text-[clamp(1.75rem,3vw,2.75rem)] font-normal leading-[1.14] tracking-[-0.05em]">
+              Upcoming events
+            </h2>
+            <Link
+              href="/events"
+              className="inline-flex min-h-[44px] items-center text-sm underline underline-offset-4"
+            >
+              View all →
+            </Link>
+          </div>
+          <p className="mt-2 text-base text-neutral-600">
             Workshops, hands-on sessions, and community meetups.
           </p>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8">
             {UPCOMING_EVENTS.length > 0 ? (
               UPCOMING_EVENTS.map((event, i) => <EventCard key={i} event={event} />)
             ) : (
-              <div className="col-span-full rounded-2xl border border-dashed border-neutral-300 p-10 text-center">
+              <div className="border-t border-border-card py-10">
                 <p className="text-sm text-neutral-500">
                   No upcoming events confirmed yet. Check back soon or join the community for updates.
                 </p>
                 <Link
                   href="/join"
-                  className="mt-4 inline-block rounded-full bg-black px-5 py-2 text-sm font-bold text-white hover:bg-neutral-800"
+                  className="mt-4 inline-flex min-h-[48px] items-center bg-accent-green px-5 py-2.5 font-mono text-base text-black hover:underline"
                 >
                   Join the community
                 </Link>
@@ -49,28 +59,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-b border-black bg-neutral-50 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-black sm:text-3xl">Event highlights</h2>
-          <p className="mt-2 max-w-2xl text-sm text-neutral-600">
+      <section className="border-b border-border-soft bg-card-gray py-12 md:py-16">
+        <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
+          <h2 className="font-mono text-[clamp(1.75rem,3vw,2.75rem)] font-normal leading-[1.14] tracking-[-0.05em]">
+            Event highlights
+          </h2>
+          <p className="mt-2 max-w-2xl text-base text-neutral-600">
             Past sessions have covered AWS fundamentals, cloud console demos, and beginner project builds.
           </p>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-2xl border border-black bg-white p-6">
-              <h3 className="font-bold">Hands-on AWS Console</h3>
-              <p className="mt-2 text-sm text-neutral-600">
+          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="border-t border-border-card pt-5">
+              <h3 className="font-mono text-lg font-normal">Hands-on AWS Console</h3>
+              <p className="mt-2 text-sm text-neutral-700">
                 Explore AWS services in a guided, beginner-friendly environment.
               </p>
             </div>
-            <div className="rounded-2xl border border-black bg-white p-6">
-              <h3 className="font-bold">Build your first cloud project</h3>
-              <p className="mt-2 text-sm text-neutral-600">
+            <div className="border-t border-border-card pt-5">
+              <h3 className="font-mono text-lg font-normal">Build your first cloud project</h3>
+              <p className="mt-2 text-sm text-neutral-700">
                 Deploy a project and understand the core workflow of cloud deployment.
               </p>
             </div>
-            <div className="rounded-2xl border border-black bg-white p-6">
-              <h3 className="font-bold">Networking & community</h3>
-              <p className="mt-2 text-sm text-neutral-600">
+            <div className="border-t border-border-card pt-5">
+              <h3 className="font-mono text-lg font-normal">Networking & community</h3>
+              <p className="mt-2 text-sm text-neutral-700">
                 Connect with fellow builders and tech enthusiasts on campus.
               </p>
             </div>
@@ -78,10 +90,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-b border-black py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-black sm:text-3xl">Before you join</h2>
-          <ul className="mt-6 max-w-2xl space-y-3 text-sm text-neutral-700">
+      <section className="border-b border-border-soft py-12 md:py-16">
+        <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
+          <h2 className="font-mono text-[clamp(1.75rem,3vw,2.75rem)] font-normal leading-[1.14] tracking-[-0.05em]">
+            Before you join
+          </h2>
+          <ul className="mt-6 max-w-2xl space-y-3 text-base text-neutral-700">
             <li>• Membership is open to Hamdard University Islamabad Campus students.</li>
             <li>• No prior AWS certification or cloud experience is required.</li>
             <li>• Bring a laptop for hands-on sessions when possible.</li>
@@ -90,15 +104,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-black sm:text-3xl">Frequently asked questions</h2>
-          <div className="mt-8 max-w-2xl space-y-6">
+      <section className="py-12 md:py-16">
+        <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
+          <h2 className="font-mono text-[clamp(1.75rem,3vw,2.75rem)] font-normal leading-[1.14] tracking-[-0.05em]">
+            Frequently asked questions
+          </h2>
+          <div className="mt-8 max-w-2xl">
             {FAQS.map((faq, i) => (
-              <div key={i}>
-                <h3 className="font-bold">{faq.q}</h3>
-                <p className="mt-1 text-sm text-neutral-600">{faq.a}</p>
-              </div>
+              <details
+                key={i}
+                className="border-t border-neutral-300 py-4"
+              >
+                <summary className="cursor-pointer font-bold">{faq.q}</summary>
+                <p className="mt-2 text-sm text-neutral-600">{faq.a}</p>
+              </details>
             ))}
           </div>
         </div>

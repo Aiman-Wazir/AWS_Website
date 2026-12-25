@@ -19,21 +19,30 @@ export default function Header() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black bg-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link href="/" className="text-lg font-black tracking-tight sm:text-xl">
+    <header className="sticky top-0 z-50 border-b border-border-soft bg-white">
+      <div className="mx-auto flex max-w-content items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex items-center gap-2 font-mono text-lg font-bold tracking-tight sm:text-xl">
           {ORG.shortName}
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
-          {NAV_LINKS.map((link) => {
+        <nav className="hidden items-center gap-6 md:flex" aria-label="Main navigation">
+          {NAV_LINKS.map((link, i) => {
+            const isCta = i === NAV_LINKS.length - 1;
             const active = pathname === link.href;
-            return (
+            return isCta ? (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-semibold transition-colors hover:text-neutral-600 ${
-                  active ? 'underline underline-offset-4' : ''
+                className="inline-flex min-h-[44px] items-center rounded bg-[#141414] px-5 py-2.5 text-sm font-semibold text-white hover:bg-neutral-800"
+              >
+                {link.label}
+              </Link>
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`inline-flex min-h-[44px] items-center text-sm font-medium hover:underline hover:underline-offset-[5px] ${
+                  active ? 'underline underline-offset-[5px]' : ''
                 }`}
                 aria-current={active ? 'page' : undefined}
               >
@@ -45,30 +54,33 @@ export default function Header() {
 
         <button
           type="button"
-          className="md:hidden"
+          className="grid h-11 w-11 place-items-center rounded border border-neutral-400 text-ink md:hidden"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
         >
-          {open ? <X size={24} /> : <Menu size={24} />}
+          {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
       {open && (
         <nav
           id="mobile-menu"
-          className="border-t border-black bg-white px-4 pb-4 md:hidden"
+          className="border-t border-border-soft bg-white px-4 pb-4 md:hidden"
           aria-label="Mobile navigation"
         >
-          {NAV_LINKS.map((link) => {
+          {NAV_LINKS.map((link, i) => {
+            const isCta = i === NAV_LINKS.length - 1;
             const active = pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`block py-3 text-base font-semibold ${
-                  active ? 'underline underline-offset-4' : ''
+                className={`block py-3 text-base ${
+                  isCta
+                    ? 'mt-2 rounded bg-[#141414] px-4 text-center font-semibold text-white'
+                    : `font-medium ${active ? 'underline underline-offset-4' : ''}`
                 }`}
                 onClick={() => setOpen(false)}
                 aria-current={active ? 'page' : undefined}

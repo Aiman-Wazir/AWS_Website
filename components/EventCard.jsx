@@ -3,22 +3,24 @@ import Link from 'next/link';
 export default function EventCard({ event }) {
   if (!event) {
     return (
-      <div className="rounded-2xl border border-dashed border-neutral-300 p-8 text-center">
+      <div className="border-t border-border-card py-6">
         <p className="text-sm text-neutral-500">Event details will be announced soon.</p>
       </div>
     );
   }
 
   return (
-    <article className="flex flex-col rounded-2xl border border-black p-6 transition-shadow hover:shadow-md">
-      <h3 className="text-lg font-bold">{event.title}</h3>
-      <p className="mt-2 text-sm text-neutral-600">{event.date}</p>
-      <p className="text-sm text-neutral-600">{event.location}</p>
-      <p className="mt-3 flex-1 text-sm text-neutral-700">{event.description}</p>
+    <article className="border-t border-border-card py-6">
+      <h3 className="font-mono text-xl font-normal tracking-tight">{event.title}</h3>
+      <p className="mt-2 text-sm text-neutral-500">
+        {event.date}
+        {event.location ? ` · ${event.location}` : ''}
+      </p>
+      <p className="mt-3 text-base text-neutral-700">{event.description}</p>
       {event.href && (
         <Link
           href={event.href}
-          className="mt-4 inline-block text-sm font-bold underline underline-offset-4 hover:text-neutral-600"
+          className="mt-3 inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-neutral-700"
         >
           View details
         </Link>

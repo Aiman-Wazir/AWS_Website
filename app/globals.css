@@ -8,11 +8,20 @@
   }
 
   body {
-    @apply bg-white text-black antialiased;
+    @apply bg-white text-ink antialiased;
+    font-weight: 500;
+    font-family: var(--font-campus-ember), Arial, sans-serif;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-builder-mono), ui-monospace, monospace;
+    font-weight: 400;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-black;
+    outline: 3px solid #086fd6;
+    outline-offset: 4px;
   }
 }
 
