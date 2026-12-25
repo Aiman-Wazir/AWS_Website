@@ -15,8 +15,11 @@ const mono = IBM_Plex_Mono({
   weight: ['400', '700'],
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://aws-sbg-huic.netlify.app';
+
 export const metadata = {
-  metadataBase: new URL('https://aws-sbg-huic.example.com'),
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${ORG.shortName} | ${ORG.fullName}`,
     template: `%s | ${ORG.shortName}`,

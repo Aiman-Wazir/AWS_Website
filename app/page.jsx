@@ -1,95 +1,16 @@
-import Link from 'next/link';
-import Hero from '@/components/Hero';
-import { UPCOMING_EVENTS, FAQS } from '@/lib/data';
+export default function robots() {
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://aws-sbg-huic.netlify.app';
 
-export default function HomePage() {
-  const featured = UPCOMING_EVENTS[0] ?? null;
-
-  return (
-    <>
-      <Hero />
-
-      {/* Upcoming event */}
-      <section className="mx-auto max-w-content px-4 py-12 sm:px-6 md:py-16 lg:px-8">
-        <h2 className="mb-6 font-mono text-[clamp(1.7rem,3vw,2.4rem)] font-normal leading-[1.14] tracking-[-0.05em]">
-          Upcoming event
-        </h2>
-
-        {featured ? (
-          <article className="grid grid-cols-1 bg-card-gray md:grid-cols-[40%_1fr]">
-            <div className="grid min-h-[42vw] place-items-center bg-[#101010] p-6 text-white md:min-h-[260px]">
-              <h3 className="font-mono text-[clamp(1.5rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.05em]">
-                {featured.title}
-              </h3>
-            </div>
-            <div className="p-5 sm:p-8">
-              <p className="text-base font-bold">
-                {featured.date}
-                {featured.location ? ` · ${featured.location}` : ''}
-              </p>
-              <p className="mt-2 max-w-[60ch] text-base text-neutral-700">
-                {featured.description}
-              </p>
-              {featured.href && (
-                <Link
-                  href={featured.href}
-                  className="mt-4 inline-flex min-h-[48px] items-center bg-accent-green px-5 py-2.5 font-mono text-base font-bold text-black hover:bg-black hover:text-white"
-                >
-                  View details →
-                </Link>
-              )}
-            </div>
-          </article>
-        ) : (
-          <div className="border-t border-border-card py-10">
-            <p className="text-sm text-neutral-500">
-              No upcoming events confirmed yet. Check back soon or join the community for updates.
-            </p>
-            <Link
-              href="/join"
-              className="mt-4 inline-flex min-h-[48px] items-center bg-accent-green px-5 py-2.5 font-mono text-base text-black hover:underline"
-            >
-              Join the community
-            </Link>
-          </div>
-        )}
-      </section>
-
-      {/* Event highlights — empty state */}
-      <section className="mx-auto max-w-content px-4 py-12 sm:px-6 md:py-16 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-mono text-[clamp(1.7rem,3vw,2.4rem)] font-normal leading-[1.14] tracking-[-0.05em]">
-            Event highlights
-          </h2>
-          <Link
-            href="/events"
-            className="inline-flex min-h-[44px] items-center text-base underline underline-offset-4"
-          >
-            All past events →
-          </Link>
-        </div>
-
-        <div className="mt-6 border-t border-border-card py-10">
-          <p className="text-sm text-neutral-500">
-            No past events yet. Check back after our first session.
-          </p>
-        </div>
-      </section>
-
-      {/* Before you join — 2 FAQs */}
-      <section className="mx-auto grid max-w-content grid-cols-1 gap-6 px-4 py-12 sm:px-6 md:grid-cols-[1fr_1.25fr] md:gap-14 md:py-16 lg:px-8">
-        <h2 className="font-mono text-[clamp(1.75rem,3vw,2.75rem)] font-normal leading-[1.14] tracking-[-0.05em]">
-          Before you join
-        </h2>
-        <div className="[&>details]:border-t [&>details]:border-neutral-300">
-          {FAQS.map((faq, i) => (
-            <details key={i} className="py-4">
-              <summary className="cursor-pointer text-base font-bold">{faq.q}</summary>
-              <p className="mt-2 text-sm text-neutral-600">{faq.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-    </>
-  );
+  return {
+    rules: [
+      {
+        userAgent: '*',
+        allow: '/',
+        disallow: ['/api/', '/_next/'],
+      },
+    ],
+    sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
+  };
 }

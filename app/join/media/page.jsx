@@ -85,7 +85,7 @@ export default function MediaTeamPage() {
               <input type="hidden" name="_subject" value="New Media Team Application — AWS SBG HUIC" />
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_template" value="table" />
-              <input type="hidden" name="_next" value="https://YOUR-DOMAIN-HERE/join/media" />
+              <input type="hidden" name="_next" value="https://aws-sbg-huic.netlify.app/join/media" />
               <input type="text" name="_honey" style={{ display: 'none' }} />
 
               <div>
