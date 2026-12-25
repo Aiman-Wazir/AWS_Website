@@ -5,7 +5,6 @@ export const metadata = {
   description: 'Contact AWS SBG at HUIC.',
 };
 
-// Hero art — 2 tiles (C1, A3) — mirrors .home-art--contact
 const HERO_TILES = ['/tiles/C1.svg', '/tiles/A3.svg'];
 
 export default function ContactPage() {
@@ -14,7 +13,7 @@ export default function ContactPage() {
       {/* Black hero */}
       <header className="bg-black text-white">
         <div className="mx-auto grid max-w-content grid-cols-1 md:grid-cols-[minmax(0,1fr)_min(34vw,472px)]">
-          <div className="px-4 py-12 sm:px-6 md:py-20 lg:px-8 lg:py-24">
+          <div className="px-4 py-10 sm:px-6 md:py-14 lg:px-8 lg:py-16">
             <h1 className="font-mono text-[clamp(2.9rem,6vw,5.5rem)] font-bold leading-[1.02] tracking-[-0.045em]">
               Contact us
             </h1>
@@ -23,17 +22,10 @@ export default function ContactPage() {
             </p>
           </div>
 
-          {/* Hero art — 2 tiles */}
-          <div className="hidden md:grid md:grid-cols-2 md:content-center" aria-hidden="true">
+          {/* Hero art — 2 tiles, visible on all screens */}
+          <div className="grid grid-cols-2" aria-hidden="true">
             {HERO_TILES.map((src, i) => (
-              <img
-                key={i}
-                src={src}
-                alt=""
-                width={96}
-                height={96}
-                className="h-auto w-full"
-              />
+              <img key={i} src={src} alt="" width={96} height={96} className="h-auto w-full" />
             ))}
           </div>
         </div>
@@ -42,7 +34,6 @@ export default function ContactPage() {
       {/* 3-column directory */}
       <div className="mx-auto max-w-content px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
-          {/* Email */}
           <section className="border-t border-border-card py-6">
             <h2 className="font-mono text-[clamp(1.4rem,2.5vw,2.1rem)] font-bold leading-[1.2] tracking-[-0.025em]">
               Email the team
@@ -58,13 +49,10 @@ export default function ContactPage() {
                 {ORG.email}
               </a>
             ) : (
-              <p className="mt-2 text-base text-neutral-500">
-                Email address coming soon.
-              </p>
+              <p className="mt-2 text-base text-neutral-500">Email address coming soon.</p>
             )}
           </section>
 
-          {/* Phone */}
           <section className="border-t border-border-card py-6">
             <h2 className="font-mono text-[clamp(1.4rem,2.5vw,2.1rem)] font-bold leading-[1.2] tracking-[-0.025em]">
               Call an organizer
@@ -80,7 +68,6 @@ export default function ContactPage() {
             </a>
           </section>
 
-          {/* WhatsApp / community */}
           <section className="border-t border-border-card py-6">
             <h2 className="font-mono text-[clamp(1.4rem,2.5vw,2.1rem)] font-bold leading-[1.2] tracking-[-0.025em]">
               Meet other students
@@ -95,9 +82,7 @@ export default function ContactPage() {
                 Join the WhatsApp community
               </a>
             ) : (
-              <p className="mt-2 text-base text-neutral-500">
-                WhatsApp community link coming soon.
-              </p>
+              <p className="mt-2 text-base text-neutral-500">WhatsApp community link coming soon.</p>
             )}
           </section>
         </div>

@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Hero from '@/components/Hero';
-import EventCard from '@/components/EventCard';
 import { UPCOMING_EVENTS, FAQS } from '@/lib/data';
 
 export default function HomePage() {
@@ -10,7 +9,7 @@ export default function HomePage() {
     <>
       <Hero />
 
-      {/* Upcoming event — single featured card */}
+      {/* Upcoming event */}
       <section className="mx-auto max-w-content px-4 py-12 sm:px-6 md:py-16 lg:px-8">
         <h2 className="mb-6 font-mono text-[clamp(1.7rem,3vw,2.4rem)] font-normal leading-[1.14] tracking-[-0.05em]">
           Upcoming event
@@ -56,7 +55,7 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* Event highlights */}
+      {/* Event highlights — empty state */}
       <section className="mx-auto max-w-content px-4 py-12 sm:px-6 md:py-16 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-mono text-[clamp(1.7rem,3vw,2.4rem)] font-normal leading-[1.14] tracking-[-0.05em]">
@@ -70,29 +69,14 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          <article className="border-t border-border-card pt-4">
-            <h3 className="font-mono text-lg font-normal">Hands-on AWS Console</h3>
-            <p className="mt-2 text-sm text-neutral-700">
-              Explore AWS services in a guided, beginner-friendly environment.
-            </p>
-          </article>
-          <article className="border-t border-border-card pt-4">
-            <h3 className="font-mono text-lg font-normal">Build your first cloud project</h3>
-            <p className="mt-2 text-sm text-neutral-700">
-              Deploy a project and understand the core workflow of cloud deployment.
-            </p>
-          </article>
-          <article className="border-t border-border-card pt-4">
-            <h3 className="font-mono text-lg font-normal">Networking & community</h3>
-            <p className="mt-2 text-sm text-neutral-700">
-              Connect with fellow builders and tech enthusiasts on campus.
-            </p>
-          </article>
+        <div className="mt-6 border-t border-border-card py-10">
+          <p className="text-sm text-neutral-500">
+            No past events yet. Check back after our first session.
+          </p>
         </div>
       </section>
 
-      {/* Before you join — 2-column split with FAQ */}
+      {/* Before you join — 2 FAQs */}
       <section className="mx-auto grid max-w-content grid-cols-1 gap-6 px-4 py-12 sm:px-6 md:grid-cols-[1fr_1.25fr] md:gap-14 md:py-16 lg:px-8">
         <h2 className="font-mono text-[clamp(1.75rem,3vw,2.75rem)] font-normal leading-[1.14] tracking-[-0.05em]">
           Before you join

@@ -5,10 +5,8 @@ export const metadata = {
   description: 'Meet the team behind AWS SBG at HUIC.',
 };
 
-// Hero art — 4 tiles (C2, B1, A2, D1)
 const HERO_TILES = ['/tiles/C2.svg', '/tiles/B1.svg', '/tiles/A2.svg', '/tiles/D1.svg'];
 
-// Tile avatars for team members — assigned in order.
 const AVATAR_TILES = [
   '/tiles/D3.svg',
   '/tiles/B2.svg',
@@ -19,20 +17,12 @@ const AVATAR_TILES = [
   '/tiles/C1.svg',
 ];
 
-// Inline LinkedIn icon (used when a member has a linkedinUrl)
 const LinkedInIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    width="20"
-    height="20"
-    aria-hidden="true"
-  >
+  <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
     <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
   </svg>
 );
 
-// Group members into sections matching the reference.
 function groupTeam(members) {
   const leader = members.find((m) => /leader/i.test(m.role));
   const rest = members.filter((m) => m !== leader);
@@ -45,7 +35,6 @@ function groupTeam(members) {
 export default function TeamPage() {
   const sections = groupTeam(TEAM_MEMBERS);
 
-  // Assign tile avatars in order across sections.
   let avatarIndex = 0;
   const withAvatars = sections.map((section) => ({
     ...section,
@@ -58,7 +47,7 @@ export default function TeamPage() {
 
   return (
     <main className="builder-landing">
-      {/* Black hero — compact, 2×2 grid of 96px tiles */}
+      {/* Black hero — compact with 2×2 SVG tiles, visible on mobile too */}
       <header className="bg-black text-white">
         <div
           className="mx-auto grid grid-cols-1 md:grid-cols-[1fr_192px]"
@@ -73,9 +62,9 @@ export default function TeamPage() {
             </h1>
           </div>
 
-          {/* 2×2 mosaic of 96px tiles = 192×192 total */}
+          {/* Tiles — visible on all screens; 4-col row on mobile, 2×2 on desktop */}
           <div
-            className="hidden md:grid md:grid-cols-2"
+            className="grid grid-cols-4 md:grid-cols-2"
             style={{ gridAutoRows: '96px' }}
             aria-hidden="true"
           >
@@ -93,9 +82,7 @@ export default function TeamPage() {
         </div>
       </header>
 
-      {/* Body */}
       <div className="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
-        {/* Open positions — only rendered if ORG.hiringUrl is set and not '#' */}
         {ORG.hiringUrl && ORG.hiringUrl !== '#' && (
           <section className="grid grid-cols-1 gap-4 border-t border-neutral-300 py-8 md:grid-cols-[1fr_1.25fr] md:gap-14">
             <h2 className="font-mono text-[clamp(1.75rem,3vw,2.75rem)] font-normal leading-[1.14] tracking-[-0.05em]">
@@ -112,7 +99,6 @@ export default function TeamPage() {
           </section>
         )}
 
-        {/* Team sections */}
         {withAvatars.map((section, sIdx) => (
           <section
             key={section.title}

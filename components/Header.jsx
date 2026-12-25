@@ -30,10 +30,10 @@ export default function Header() {
           />
           <span className="flex flex-col leading-tight">
             <span className="font-mono text-sm font-bold tracking-tight sm:text-base">
-              STUDENT BUILDER GROUP
+              Student Builder Group
             </span>
             <span className="text-xs font-medium text-neutral-600 sm:text-sm">
-              HAMDARD UNIVERSITY
+              Hamdard University
             </span>
           </span>
         </Link>

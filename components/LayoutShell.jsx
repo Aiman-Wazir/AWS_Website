@@ -12,7 +12,12 @@ export default function LayoutShell({ children }) {
   return (
     <>
       {!isJoinPage && <Header />}
-      <main id="main-content">{children}</main>
+      <main
+        id="main-content"
+        className={isJoinPage ? 'bg-black' : undefined}
+      >
+        {children}
+      </main>
       {!isJoinPage && <Footer />}
       {!isJoinPage && <WhatsAppButton />}
     </>
